@@ -1,23 +1,28 @@
+
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int n = matrix.size();
-        int m = matrix[0].size();
+        int m = matrix.size();
+        int n = matrix[0].size();
 
-        int i = 0, j = m - 1; // Start from top-right corner
+        // Start from the top-right corner
+        int row = 0;
+        int col = n - 1;
 
-        while (i < n && j >= 0) {
-            if (matrix[i][j] == target) {
+        while (row < m && col >= 0) {
+            int current = matrix[row][col];
+
+            if (current == target) {
                 return true;
-            }
-            else if (matrix[i][j] > target) {
-                j--; // Move left
-            }
-            else {
-                i++; // Move down
+            } else if (current > target) {
+                // Eliminate the current column
+                col--;
+            } else {
+                // Eliminate the current row
+                row++;
             }
         }
 
-        return false; // Not found
+        return false;
     }
 };
